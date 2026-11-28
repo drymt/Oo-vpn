@@ -23,7 +23,7 @@ on:
       targets:
         description: What to build, a JSON list of apk and aab.
         type: string
-        default: '["apk", "aab"]'
+        default: '["apk"]'
       ref:
         description: The commit to build. Empty - the one of this run.
         type: string

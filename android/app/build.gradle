@@ -95,9 +95,9 @@ android {
             enable true
             reset()
             //noinspection ChromeOsAbiSupport
-            include "x86_64", "armeabi-v7a", "arm64-v8a"
+            include "arm64-v8a"
 
-            universalApk true
+            universalApk false
         }
     }
 
@@ -121,7 +121,7 @@ android {
             }
             ndk {
                 //noinspection ChromeOsAbiSupport
-                abiFilters "x86_64", "armeabi-v7a", "arm64-v8a"
+                abiFilters "arm64-v8a"
                 debugSymbolLevel 'FULL'
             }
         }

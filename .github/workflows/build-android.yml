@@ -87,12 +87,13 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_SIGNING_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_SIGNING_KEY_ALIAS }}
         run: |
-          echo "$SIGNING_KEY" | base64 --decode > android/key.jks
+          keytool -genkey -v -keystore android/key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass 123456 -keypass 123456 -dname "CN=OoVPN, OU=Dev, O=OoVPN, L=Yangon, S=Yangon, C=MM"
           printf '%s=%s\n' \
             storeFile "$PWD/android/key.jks" \
-            storePassword "$STORE_PASSWORD" \
-            keyPassword "$KEY_PASSWORD" \
-            keyAlias "$KEY_ALIAS" > android/key.properties
+            storePassword "123456" \
+            keyPassword "123456" \
+            keyAlias "upload" > android/key.properties
+
 
       # Google Play takes each version code once, and every build of a version (each draft, the .dev
       # tag, the release) has pubspec's. The APKs and the bundle get the run's store build number

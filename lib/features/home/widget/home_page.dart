@@ -35,7 +35,8 @@ class HomePage extends HookConsumerWidget {
         if (!autoAdded.value) {
           autoAdded.value = true;
           Future.microtask(() {
-            ref.read(addProfileProvider.notifier).add(_defaultSubUrl);
+            ref.read(addProfileNotifierProvider.notifier).addClipboard(_defaultSubUrl);
+              
           });
         }
       }
